@@ -17,7 +17,7 @@ jobs:
     strategy:
       matrix:
         use-crypto-lib: ["cryptography", "pycryptodome", "none"]
-        python: ["3.14", "3.15"]
+        python: ["3.14", "3.15", "pypy3.12"]
     steps:
     - name: Update APT packages
       run:
@@ -29,7 +29,7 @@ jobs:
     - name: Install optional APT dependencies
       run:
         sudo apt-get install libtiff-dev libjpeg-dev libopenjp2-7-dev zlib1g-dev libfreetype-dev liblcms2-dev libwebp-dev libharfbuzz-dev
-      if: endsWith(matrix.python, '-dev')
+      if: endsWith(matrix.python, '-dev') || startsWith(matrix.python, 'pypy')
     - name: Checkout Code
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       with:
@@ -90,6 +90,11 @@ jobs:
     - name: Test with pytest
       run: |
         python -m pytest tests --cov=pypdf --cov-append -n auto -vv -p no:benchmark
+      if: ${{ !startsWith(matrix.python, 'pypy') }}
+    - name: Test with pytest
+      run: |
+        python -m pytest tests -n auto -vv -p no:benchmark
+      if: ${{ startsWith(matrix.python, 'pypy') }}
     - name: Run benchmark
       run: |
         python -m pytest tests/bench.py --benchmark-json output.json
