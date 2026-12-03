@@ -90,6 +90,11 @@ jobs:
     - name: Test with pytest
       run: |
         python -m pytest tests --cov=pypdf --cov-append -n auto -vv -p no:benchmark
+      if: ${{ !startsWith(matrix.python, 'pypy') }}
+    - name: Test with pytest
+      run: |
+        python -m pytest tests -n auto -vv -p no:benchmark
+      if: ${{ startsWith(matrix.python, 'pypy') }}
     - name: Run benchmark
       run: |
         python -m pytest tests/bench.py --benchmark-json output.json
