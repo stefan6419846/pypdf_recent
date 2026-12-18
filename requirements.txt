@@ -17,7 +17,7 @@ pytest-xdist==3.9.0
 python-bidi==0.6.12
 ruff==0.17.7
 typeguard==4.7.0
-pyyaml==6.0.4
+pyyaml==6.0.5
 
 # From dev.in
 pre-commit==4.7.0
