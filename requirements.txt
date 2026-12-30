@@ -1,7 +1,7 @@
 # From ci.in
 arabic-reshaper==3.1.0
 brotli==1.2.1
-coverage[toml]==7.18.0
+coverage[toml]==7.18.1
 cryptography==51.0.1
 fonttools==4.69.1
 fpdf2==2.9.0
